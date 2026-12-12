@@ -19,7 +19,8 @@
 **[Data model](#-data--domain)** ·
 **[API](#-api-reference)** ·
 **[Getting started](#-getting-started)** ·
-**[Deployment](#-build--deployment)**
+**[Deployment](#-build--deployment)** ·
+**[System design PDF](docs/hirers_system_design.pdf)**
 
 </div>
 
@@ -455,6 +456,12 @@ Seed the schema and reference data from `src/main/resources/sql` (`jobportal-sch
 </p>
 
 The multi-stage `Dockerfile` resolves dependencies and packages the jar on JDK 25, then runs it on a slim JRE 25 image as a non-root `hirers` user with container-aware memory settings. Locally, Compose wires the backend to MySQL; in production the same image runs behind Route 53, API Gateway and a load balancer, backed by RDS, S3, SES and CloudWatch.
+
+---
+
+## ✦ System Design Document
+
+The full design write-up is in [`docs/hirers_system_design.pdf`](docs/hirers_system_design.pdf), a 10-page PDF. It covers the architecture, request lifecycle and API design, security, authentication flows, data model, core workflows, storage and caching, deployment, trade-offs and roadmap.
 
 ---
 
